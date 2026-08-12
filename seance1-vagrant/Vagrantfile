@@ -1,0 +1,25 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  # La box de base
+  config.vm.box = "ubuntu/focal64"
+
+  # Redirection de ports (SSH)
+  config.vm.network "forwarded_port", guest: 22, host: 2222, id: "ssh"
+
+  # Configuration du provider (VirtualBox)
+  config.vm.provider "virtualbox" do |vb|
+    # Afficher l'interface graphique
+    # vb.gui = true
+  
+    # Mémoire RAM allouée
+    vb.memory = "3072"
+  end
+  
+  # Provisionnement (script exécuté au démarrage)
+  # config.vm.provision "shell", inline: <<-SHELL
+  #   apt-get update
+  #   apt-get install -y apache2
+  # SHELL
+end

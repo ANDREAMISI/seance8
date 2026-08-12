@@ -1,0 +1,3 @@
+---
+server_name: "Serveur via Rôle Ansible"
+server_message: "Ce serveur est configuré avec un rôle Ansible !"

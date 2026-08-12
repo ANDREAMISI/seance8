@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ server_name }}</title>
+</head>
+<body>
+    <h1>{{ server_message }}</h1>
+    <p>Configuré par Ansible Rôle</p>
+    <p>Date: {{ ansible_date_time.date }}</p>
+    <p>Mot de passe DB: {{ db_password | default('non défini') }}</p>
+    <p>Clé API: {{ api_key | default('non défini') }}</p>
+</body>
+</html>

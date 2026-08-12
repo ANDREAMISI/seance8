@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s      # Fréquence de collecte
+  evaluation_interval: 15s  # Fréquence d'évaluation des alertes
+
+# Configuration des cibles à surveiller
+scrape_configs:
+  # Collecte des métriques Prometheus lui-même
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Collecte des métriques Docker
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['host.docker.internal:9323']
+  - job_name: 'windows_exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9182']

@@ -1,0 +1,12 @@
+{
+  "name": "mon-app-node",
+  "version": "1.0.0",
+  "description": "Application Node.js pour TP DevOps",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

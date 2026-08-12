@@ -1,0 +1,47 @@
+---
+- name: Playbook avec Variables et Secrets
+  hosts: localhost
+  become: true
+  vars_files:
+    - vars.yml
+    - secrets.yml
+
+  tasks:
+    - name: Mise à jour des paquets
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Installation de Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Démarrage de Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Afficher les variables (démonstration)
+      debug:
+        msg:
+          - "Nom du serveur: {{ server_name | default('non défini') }}"
+          - "Mot de passe DB: {{ db_password | default('non défini') }}"
+          - "Clé API: {{ api_key | default('non défini') }}"
+
+    - name: Copie de la page HTML
+      copy:
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head><title>{{ server_name }}</title></head>
+          <body>
+              <h1>{{ server_message }}</h1>
+              <p>Port: {{ server_port }}</p>
+              <p>Mot de passe DB: {{ db_password | default('non défini') }}</p>
+              <p>Clé API: {{ api_key | default('non défini') }}</p>
+              <p>TP DevOps - Séance 4 avec Ansible Vault</p>
+          </body>
+          </html>
+        dest: /var/www/html/index.html

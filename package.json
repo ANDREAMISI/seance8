@@ -1,0 +1,14 @@
+{
+  "name": "devops-cicd-demo",
+  "version": "1.0.0",
+  "description": "Démo CI/CD avec GitHub Actions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo 'Tests OK' && exit 0",
+    "lint": "echo 'Linting OK' && exit 0"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

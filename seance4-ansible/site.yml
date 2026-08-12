@@ -1,0 +1,8 @@
+---
+- name: Configuration du serveur avec rôle
+  hosts: localhost
+  become: yes
+  vars_files:
+    - secrets.yml
+  roles:
+    - webserver

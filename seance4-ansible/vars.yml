@@ -1,0 +1,3 @@
+server_name: "Ansible TP"
+server_message: "Bienvenue sur mon serveur configuré par Ansible !"
+server_port: 80
